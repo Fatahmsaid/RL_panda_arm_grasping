@@ -1,4 +1,5 @@
 import argparse
+import zipfile
 from pathlib import Path
 
 import gymnasium as gym
@@ -14,21 +15,11 @@ NORMALIZATION_FILE = Path(__file__).with_name("vec_normalize.pkl")
 
 
 def resolve_model() -> Path:
-    policy_file = MODEL_DIR / "policy.pth"
-    if (
-        policy_file.exists()
-        and not policy_file.read_text(errors="replace").startswith("version ")
-    ):
-        return MODEL_DIR
-    if (
-        MODEL_ZIP.exists()
-        and not MODEL_ZIP.read_text(errors="replace").startswith("version ")
-    ):
+    if MODEL_ZIP.is_file() and zipfile.is_zipfile(MODEL_ZIP):
         return MODEL_ZIP
     raise FileNotFoundError(
-        "Les poids du modele ne sont pas disponibles localement. "
-        "Recuperez-les depuis Git LFS ou placez les fichiers du modele dans "
-        "'a2c-PandaReachDense-v3/'."
+        "L'archive du modele est absente ou invalide. "
+        "Recuperez a2c-PandaReachDense-v3.zip depuis Git LFS."
     )
 
 

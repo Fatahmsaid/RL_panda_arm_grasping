@@ -63,7 +63,8 @@ Pour enregistrer une demonstration MP4:
 python demo.py --episodes 2 --render rgb_array --video demo.mp4
 ```
 
-La video sera creee dans `assets/demo.mp4` si vous utilisez:
+La video sera creee dans `assets/` avec le nom genere par
+Stable-Baselines3, par exemple `demo-step-0-to-399.mp4`, si vous utilisez:
 
 ```bash
 python demo.py --episodes 2 --render rgb_array --video assets/demo.mp4
