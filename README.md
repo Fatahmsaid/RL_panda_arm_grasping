@@ -23,6 +23,8 @@ model-index:
 
 # A2C Agent for PandaReachDense-v3
 
+![PandaReachDense-v3 Demo](assets/panda.png)
+
 An A2C model trained with **Stable-Baselines3 2.9.2** on
 [PandaReachDense-v3](https://github.com/qgallouedec/panda-gym).
 
