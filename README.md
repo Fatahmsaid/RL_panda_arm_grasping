@@ -21,19 +21,19 @@ model-index:
       verified: false
 ---
 
-# A2C agent - PandaReachDense-v3
+# A2C Agent for PandaReachDense-v3
 
-Modele A2C entraine avec **Stable-Baselines3 2.9.2** sur
+An A2C model trained with **Stable-Baselines3 2.9.2** on
 [PandaReachDense-v3](https://github.com/qgallouedec/panda-gym).
 
-## Performances
+## Performance
 
-| Metrique | Valeur |
+| Metric | Value |
 |---|---:|
-| Recompense moyenne | `-0.2722 +/- 0.1236` |
-| Episodes d'evaluation | 10 |
-| Timesteps d'entraînement | 100000 |
-| Decision deterministe | Oui |
+| Mean reward | `-0.2722 +/- 0.1236` |
+| Evaluation episodes | 10 |
+| Training timesteps | 100,000 |
+| Deterministic actions | Yes |
 
 ## Installation
 
@@ -43,42 +43,42 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Utiliser le modele
+## Run the model
 
-Pour lancer une evaluation rapide:
+Run a quick evaluation:
 
 ```bash
 python demo.py --episodes 10
 ```
 
-Pour afficher l'environnement dans une fenetre graphique:
+Display the environment in a window:
 
 ```bash
 python demo.py --episodes 3 --render human
 ```
 
-Pour enregistrer une demonstration MP4:
+To record an MP4 demonstration:
 
 ```bash
 python -m pip install moviepy imageio-ffmpeg
 python demo.py --episodes 2 --render rgb_array --video demo.mp4
 ```
 
-Cela enregistre un fichier par episode dans `assets/`, avec une cadence de
-10 images/s par defaut pour ralentir la lecture (sans ralentir l'execution du robot):
+This records one file per episode in `assets/`. Playback defaults to 10 FPS
+to slow down the video without slowing down the robot simulation:
 
 ```bash
 python demo.py --episodes 2 --render rgb_array --video assets/demo.mp4
 ```
 
-Diminuez `--video-fps` pour ralentir davantage la video, ou augmentez-le pour
-une lecture plus rapide et plus fluide:
+Decrease `--video-fps` to slow the video down further, or increase it for
+faster, smoother playback:
 
 ```bash
 python demo.py --episodes 2 --render rgb_array --video assets/demo.mp4 --video-fps 5
 ```
 
-Exemple minimal en Python:
+Minimal Python example:
 
 ```python
 import panda_gym
@@ -100,16 +100,16 @@ action, _ = model.predict(observation, deterministic=True)
 observation, reward, done, info = env.step(action)
 ```
 
-## Structure du modele
+## Model files
 
-- `a2c-PandaReachDense-v3/` - checkpoint Stable-Baselines3
-- `a2c-PandaReachDense-v3.zip` - archive du modele
-- `vec_normalize.pkl` - statistiques de normalisation VecNormalize
-- `config.json` - configuration de l'algorithme
-- `results.json` - resultats d'evaluation
-- `demo.py` - evaluation et enregistrement video
+- `a2c-PandaReachDense-v3/` - Stable-Baselines3 checkpoint
+- `a2c-PandaReachDense-v3.zip` - model archive
+- `vec_normalize.pkl` - VecNormalize statistics
+- `config.json` - algorithm configuration
+- `results.json` - evaluation results
+- `demo.py` - evaluation and video recording
 
-## Informations d'environnement
+## Environment details
 
-Le modele a ete entraine avec Python 3.13.18, PyTorch 2.14.1+cpu,
-Gymnasium 1.4.0 et Stable-Baselines3 2.9.2.
+The model was trained with Python 3.13.18, PyTorch 2.14.1+cpu,
+Gymnasium 1.4.0, and Stable-Baselines3 2.9.2.

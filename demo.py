@@ -17,8 +17,8 @@ def resolve_model() -> Path:
     if MODEL_ZIP.is_file() and zipfile.is_zipfile(MODEL_ZIP):
         return MODEL_ZIP
     raise FileNotFoundError(
-        "L'archive du modele est absente ou invalide. "
-        "Recuperez a2c-PandaReachDense-v3.zip depuis Git LFS."
+        "The model archive is missing or invalid. "
+        "Retrieve a2c-PandaReachDense-v3.zip from Git LFS."
     )
 
 
