@@ -60,14 +60,22 @@ python demo.py --episodes 3 --render human
 Pour enregistrer une demonstration MP4:
 
 ```bash
+python -m pip install moviepy imageio-ffmpeg
 python demo.py --episodes 2 --render rgb_array --video demo.mp4
 ```
 
-La video sera creee dans `assets/` avec le nom genere par
-Stable-Baselines3, par exemple `demo-step-0-to-399.mp4`, si vous utilisez:
+Cela enregistre un fichier par episode dans `assets/`, avec une cadence de
+10 images/s par defaut pour ralentir la lecture (sans ralentir l'execution du robot):
 
 ```bash
 python demo.py --episodes 2 --render rgb_array --video assets/demo.mp4
+```
+
+Diminuez `--video-fps` pour ralentir davantage la video, ou augmentez-le pour
+une lecture plus rapide et plus fluide:
+
+```bash
+python demo.py --episodes 2 --render rgb_array --video assets/demo.mp4 --video-fps 5
 ```
 
 Exemple minimal en Python:
