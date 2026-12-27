@@ -21,17 +21,86 @@ model-index:
       verified: false
 ---
 
-# **A2C** Agent playing **PandaReachDense-v3**
-This is a trained model of a **A2C** agent playing **PandaReachDense-v3**
-using the [stable-baselines3 library](https://github.com/DLR-RM/stable-baselines3).
+# A2C agent - PandaReachDense-v3
 
-## Usage (with Stable-baselines3)
-TODO: Add your code
+Modele A2C entraine avec **Stable-Baselines3 2.9.2** sur
+[PandaReachDense-v3](https://github.com/qgallouedec/panda-gym).
 
+## Performances
+
+| Metrique | Valeur |
+|---|---:|
+| Recompense moyenne | `-0.2722 +/- 0.1236` |
+| Episodes d'evaluation | 10 |
+| Timesteps d'entraînement | 100000 |
+| Decision deterministe | Oui |
+
+## Installation
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Utiliser le modele
+
+Pour lancer une evaluation rapide:
+
+```bash
+python demo.py --episodes 10
+```
+
+Pour afficher l'environnement dans une fenetre graphique:
+
+```bash
+python demo.py --episodes 3 --render human
+```
+
+Pour enregistrer une demonstration MP4:
+
+```bash
+python demo.py --episodes 2 --render rgb_array --video demo.mp4
+```
+
+La video sera creee dans `assets/demo.mp4` si vous utilisez:
+
+```bash
+python demo.py --episodes 2 --render rgb_array --video assets/demo.mp4
+```
+
+Exemple minimal en Python:
 
 ```python
-from stable_baselines3 import ...
-from huggingface_sb3 import load_from_hub
+import panda_gym
+import gymnasium as gym
+from stable_baselines3 import A2C
+from stable_baselines3.common.vec_env import VecNormalize, DummyVecEnv
 
-...
+env = DummyVecEnv([
+    lambda: gym.make("PandaReachDense-v3", render_mode="rgb_array")
+])
+env = VecNormalize.load("vec_normalize.pkl", env)
+env.training = False
+env.norm_reward = False
+
+model = A2C.load("a2c-PandaReachDense-v3")
+observation = env.reset()
+
+action, _ = model.predict(observation, deterministic=True)
+observation, reward, done, info = env.step(action)
 ```
+
+## Structure du modele
+
+- `a2c-PandaReachDense-v3/` - checkpoint Stable-Baselines3
+- `a2c-PandaReachDense-v3.zip` - archive du modele
+- `vec_normalize.pkl` - statistiques de normalisation VecNormalize
+- `config.json` - configuration de l'algorithme
+- `results.json` - resultats d'evaluation
+- `demo.py` - evaluation et enregistrement video
+
+## Informations d'environnement
+
+Le modele a ete entraine avec Python 3.13.18, PyTorch 2.14.1+cpu,
+Gymnasium 1.4.0 et Stable-Baselines3 2.9.2.
